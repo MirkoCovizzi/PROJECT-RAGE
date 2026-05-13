@@ -1,0 +1,16 @@
+# For details: https://canonical-workshop.readthedocs-hosted.com/latest/explanation/sdks/sdks/#sketch-sdk
+name: hackathon
+plugs:
+  modules:
+    interface: mount
+    workshop-target: /home/workshop/zephyrproject/modules
+  venv:
+    interface: mount
+    workshop-target: /home/workshop/venv
+  dev:
+    interface: mount
+    workshop-target: /home/workshop/zephyrproject/hackathon
+slots:
+  dev:
+    interface: mount
+    workshop-source: /project

@@ -1,0 +1,43 @@
+#!/usr/bin/bash
+
+WORKSHOP_HOME=/home/workshop
+ZEPHYR_BASE_DIR=${WORKSHOP_HOME}/zephyrproject
+HACKATHON_BASE_DIR=${ZEPHYR_BASE_DIR}/hackathon
+
+cat <<EOF >>~/.profile
+ZEPHYR_BASE_DIR=${ZEPHYR_BASE_DIR}
+HACKATHON_BASE_DIR=${HACKATHON_BASE_DIR}
+
+. ${WORKSHOP_HOME}/export-esp.sh
+export LIBCLANG_STABLE_PATH="\$(find /usr -name 'libclang.so')"
+export LIBCLANG_ESP_PATH="\$(find ${WORKSHOP_HOME}/.rustup/toolchains/esp/ -name 'libclang.so')"
+export LIBCLANG_PATH="\${LIBCLANG_STABLE_PATH}"
+source /home/workshop/venv/bin/activate
+export ZEPHYR_BASE=${HACKATHON_BASE_DIR}/zephyr
+export ZEPHYR_SDK_INSTALL_DIR=/var/lib/workshop/sdk/zephyr-sdk-ng/zephyr-sdk/
+
+export UBX_BINDINGS_DIR="/home/workshop/zephyrproject/hackathon/system/zephyr"
+export UBX_BUILD_DIR="/home/workshop/zephyrproject/hackathon/.github/ci/mock_zephyr_build"
+EOF
+
+# Prepare west workspace directories
+mkdir -p $HACKATHON_BASE_DIR
+
+# command for shellcheck, which runs as linting when packaging the sdk
+# shellcheck source=/dev/null
+source "/home/workshop/venv/bin/activate"
+
+pushd $HACKATHON_BASE_DIR || true
+
+# West workspace setup
+pip install west
+west init -l ${HACKATHON_BASE_DIR}/zephyr
+west update --narrow --fetch-opt=--depth=1
+west zephyr-export
+# West Python dependencies are installed directly using uv and the
+# requirements.txt file from the Zephyr repository rather than using
+# the west tool command: `west packages pip --install`.
+# This approach is necessary because west attempts to call Python's
+# pip directly instead of using uv.
+uv pip install -r $HACKATHON_BASE_DIR/zephyr/scripts/requirements.txt
+west blobs fetch --auto-accept

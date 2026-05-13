@@ -1,0 +1,6 @@
+.workshop.lock
+
+.west
+bootloader
+modules
+tools

@@ -1,0 +1,60 @@
+#!/usr/bin/bash
+
+apt-get update
+eatmydata -- apt-get upgrade
+# Install Zephyr prerequisites
+eatmydata -- apt-get install \
+  clang \
+  llvm-18-tools \
+  git \
+  cmake \
+  make \
+  ninja-build \
+  gperf \
+  ccache \
+  dfu-util \
+  device-tree-compiler \
+  wget \
+  python3-tk \
+  xz-utils \
+  file \
+  gcc \
+  g++ \
+  libsdl2-dev \
+  libmagic1 &&
+  if [ "$(uname -m)" = "x86_64" ]; then
+    apt-get install -y --no-install-recommends \
+      gcc-multilib \
+      g++-multilib
+  fi
+
+# Install extra packages
+eatmydata -- apt-get install \
+  automake \
+  autoconf \
+  bossa-cli \
+  libclang-dev \
+  libsdl2-dev \
+  libmagic1 \
+  libtool-bin \
+  qemu-system-x86 \
+  qemu-system-arm \
+  qemu-system-aarch64 \
+  socat \
+  libpcap-dev \
+  netcat-openbsd \
+  iproute2 \
+  nmap \
+  inetutils-ping \
+  lshw \
+  bridge-utils \
+  dnsmasq-base \
+  libvirt-daemon-system \
+  net-tools \
+  udev \
+  curl \
+  wget \
+  openssh-client
+
+# setup directory for venv plug
+sudo -u workshop --login mkdir -p /home/workshop/venv

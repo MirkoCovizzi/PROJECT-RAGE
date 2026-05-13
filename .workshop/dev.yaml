@@ -1,8 +1,55 @@
-# dev.yaml
 name: dev
 base: ubuntu@24.04
 sdks:
-
   - name: opencode
     channel: latest/stable
+  - name: uv
+    channel: latest/stable
+  - name: rust
+    channel: latest/stable
+  - name: zephyr-sdk-ng
+    channel: 0.17.4/stable
+  - name: zephyr-amd64
+    channel: 0.17.4/stable
+  - name: zephyr-arm64
+    channel: 0.17.4/stable
+  - name: zephyr-arm
+    channel: 0.17.4/stable
+  - name: zephyr-riscv64
+    channel: 0.17.4/stable
+  - name: zephyr-xtensa-espressif-esp32s3
+    channel: 0.17.4/stable
+  - name: zephyr-xtensa-espressif-esp32
+    channel: 0.17.4/stable
 
+  # project-hackathon needs to be the latest listed because it needs to override
+  #   $ZEPHYR_BASE set on the Zephyr SDK on it's ~/.profile
+  - name: project-hackathon
+
+connections:
+  - plug: hackathon:venv
+    slot: uv:venv
+
+  - plug: hackathon:dev
+    slot: hackathon:dev
+
+  - plug: zephyr-sdk-ng:amd64
+    slot: zephyr-amd64:toolchain
+
+  - plug: zephyr-sdk-ng:arm64
+    slot: zephyr-arm64:toolchain
+
+  - plug: zephyr-sdk-ng:arm
+    slot: zephyr-arm:toolchain
+
+  - plug: zephyr-sdk-ng:xtensa-espressif-esp32s3
+    slot: zephyr-xtensa-espressif-esp32s3:toolchain
+
+  - plug: zephyr-sdk-ng:riscv64
+    slot: zephyr-riscv64:toolchain
+
+  - plug: zephyr-sdk-ng:xtensa-espressif-esp32
+    slot: zephyr-xtensa-espressif-esp32:toolchain
+
+  - plug: zephyr-riscv64:venv
+    slot: uv:venv
