@@ -1,6 +1,6 @@
 # PROJECT-RAGE — Rage Agents Govern the Edge
 
-> **Hackathon Idea:** Bringing eBPF-powered observability and programmable networking to the embedded edge with [Zephyr RTOS](https://zephyrproject.org/) and the [Nordic Thingy:91](https://www.nordicsemi.com/Products/Development-hardware/Nordic-Thingy-91).
+> **Hackathon Project:** Bringing eBPF-powered observability and programmable networking to the embedded edge with [Zephyr RTOS](https://zephyrproject.org/) and the [Nordic Thingy:91](https://www.nordicsemi.com/Products/Development-hardware/Nordic-Thingy-91).
 
 ---
 
